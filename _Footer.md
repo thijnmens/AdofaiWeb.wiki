@@ -1,0 +1,1 @@
+For support or questions, create a github ticket or message me (@thijnmens) on discord
