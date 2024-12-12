@@ -1,1 +1,1 @@
-For support or questions, create a github ticket or message me (@thijnmens) on discord
+For support or questions, create a github ticket or message me ([@thijnmens](https://discord.com/users/490534335884165121)) on discord
