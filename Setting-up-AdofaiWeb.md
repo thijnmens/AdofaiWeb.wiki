@@ -3,7 +3,9 @@ Setting up AdofaiWeb is not any different then other Adofai mods, but in case th
 
 ***
 
-_**tip!** if you already have UMM installed, you can skip to step 4_
+> [!TIP]
+> if you already have UMM installed, you can skip to step 4
+
 ### 1. Download UnityModManager
 You can download UMM from the official [nexus mods page](https://www.nexusmods.com/site/mods/21)
 
