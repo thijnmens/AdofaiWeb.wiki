@@ -21,7 +21,7 @@ To get started with the layout we'll need a code editor or IDE, I'll be using th
 ```
 
 ### 2. Connect to the websocket
-All data is transferred via a websocket hosted by the mod. We can connect to the websocket by adding this snippet of code to the script tag, you should see a bunch of messages showing up in the console now, this means it's working
+All data is transferred via a websocket hosted by the mod. We can connect to the websocket by adding this snippet of code to the script tag, you should see a bunch of messages showing up in the console when you interact with the game, this means it's working.
 
 ```js
 const websocket = new WebSocket("ws://localhost:4444/")
@@ -41,3 +41,41 @@ websocket.onmessage = (e) => {
     console.log(e)
 }
 ```
+
+### Parsing the data
+All websocket responses follow the following schema
+
+```json
+{
+    "type": "string",
+    "modVersion": "string",
+    "gameVersion": "string",
+    "data": "object"
+}
+```
+
+You can find references to the different data formats below
+
+| Message   | Data             | type   | Description |
+|-----------|------------------|--------|-------------|
+| StartMap  | backgroundColor  | string | |
+|           | backgroundImage  | string | |
+|           | bpm              | float  | |
+|           | countdownTicks   | int    | |
+|           | difficulty       | int    | |
+|           | levelArtist      | string | |
+|           | levelAuthor      | string | |
+|           | levelDescription | string | |
+|           | levelName        | string | |
+|           | levelPath        | string | |
+|           | levelTags        | string | |
+|           | previewImage     | string | |
+|           | seizureWarning   | bool   | |
+|           | songFilename     | string | |
+| LoadScene | scene            | string | |
+| KeyDown   | keys             | int[]  | List of keycodes that were pressed |
+| KeyUp     | keys             | int[]  | List of keycodes that were released |
+| Hit       | hit              | string | Hit margin in string format<br/>Possible values: TooEarly, VeryEarly, EarlyPerfect, Perfect, LatePerfect, VeryLate, TooLate, Multipress, FailMiss, FailOverload, Auto, OverPress |
+
+> [!TIP]
+> You can use [https://www.toptal.com/developers/keycode/table](https://www.toptal.com/developers/keycode/table) to find the keycodes for a key (or vice-versa)
