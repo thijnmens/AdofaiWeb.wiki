@@ -1,5 +1,3 @@
-# Layout List
-
 A list of all published collections (that were submitted to me)
 
 > [!NOTE]
